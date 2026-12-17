@@ -130,11 +130,14 @@ if EN:   # solo figuras; D_resumen.txt queda como lo deja la ejecución en espa�
 
 # ---------- estadística de la tendencia (todas las cifras del texto) ----------
 from scipy import stats
-rng = np.random.default_rng(0)
-ALFA_ETA = 0.65   # alpha - eta de literatura, para traducir %/año del cociente a Delta alpha/año
+EPS = 0.82        # emisividad de referencia: cota de Delta(alpha - eta)/año = cota de r * kappa * eps
+SEMILLA = 0       # mismo generador y semilla que R1_estadistica.py: los dos dan el mismo bootstrap por meses
+Z80 = 1.959964 + 0.841621   # r_min = (z_0.975 + z_0.8) SE, potencia 80 %
 
 
 def boot(X, y, grupos, B=2000):
+    """Bootstrap por bloques: cada llamada usa un generador nuevo con la misma semilla (reproducible)."""
+    rng = np.random.default_rng(SEMILLA)
     u = np.unique(grupos); idx_g = [np.flatnonzero(grupos == v) for v in u]; out = []
     for _ in range(B):
         idx = np.concatenate([idx_g[i] for i in rng.integers(0, len(u), len(u))])
@@ -154,8 +157,8 @@ for m, g in E.groupby("modelo", sort=False):
     lo, hi = np.percentile(bm, [2.5, 97.5]); loc, hic = np.percentile(bmc, [2.5, 97.5])
     res.append(f"T {m:9s} pendiente {100*b:+.2f} | IC tramos [{100*np.percentile(bt,2.5):+.2f}, {100*np.percentile(bt,97.5):+.2f}]"
                f" | IC meses [{100*lo:+.2f}, {100*hi:+.2f}] SE {100*se:.2f} | covariables {100*bc:+.2f} IC meses [{100*loc:+.2f}, {100*hic:+.2f}]"
-               f" | Theil-Sen {100*ts[0]:+.2f} | CV {sc:.3f} N {len(x)} N_ef {neff:.0f} r_min {100*2*1.96*se:.2f}"
-               f" | cota sup Dalpha/año {hi*ALFA_ETA:.4f}")
+               f" | Theil-Sen {100*ts[0]:+.2f} | CV {sc:.3f} N {len(x)} N_ef {neff:.0f} r_min {100*Z80*se:.2f}"
+               f" | cota sup %/año {100*hi:+.2f} -> D(alfa-eta)/año {hi*g.cociente.median()*EPS:.4f}")
     rho = [stats.spearmanr(g.cociente, v)[0] for v in (g.frac_sol, np.abs(g.beta), g.h)]
     res.append(f"T {m:9s} Spearman frac_sol {rho[0]:+.2f} |beta| {rho[1]:+.2f} h {rho[2]:+.2f}")
     sem = [(a, c) for a, c in (("2019-03-01", "2019-09-01"), ("2019-09-01", "2020-03-01"), ("2020-03-01", "2020-09-01"))]

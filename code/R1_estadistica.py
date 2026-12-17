@@ -22,7 +22,7 @@ F = Path(sys.argv[1]) if len(sys.argv) > 1 else AQUI.parent / "_work" / "E4_ajus
 AÑO = 365.25 * 86400
 E = pd.read_csv(F)
 T0 = E.t0.min()
-rng = np.random.default_rng(1)
+SEMILLA = 0   # mismo generador y semilla que E6_figuras_degradacion.py: los dos dan el mismo bootstrap por meses
 lin = [f"fichero {F.name}"]
 
 
@@ -34,6 +34,7 @@ def ols(x, y):
 def boot_bloques(x, y, grupos, B=2000):
     u, inv = np.unique(grupos, return_inverse=True)
     idx_g = [np.flatnonzero(inv == i) for i in range(len(u))]
+    rng = np.random.default_rng(SEMILLA)   # generador nuevo en cada llamada: resultados reproducibles
     out = np.empty(B)
     for b in range(B):
         idx = np.concatenate([idx_g[i] for i in rng.integers(0, len(u), len(u))])

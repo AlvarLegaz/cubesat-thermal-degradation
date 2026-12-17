@@ -16,7 +16,7 @@ This repository contains the code of the paper *Thermal digital twin of a CubeSa
 4. **What the telemetry can determine.** Temperatures alone cannot separate absorptance α from emissivity ε. The best-determined quantity is the ratio κ = (α − η)/ε, where η is the fraction of sunlight the solar cells convert into electricity. This ratio rises when the surfaces degrade, so its trend over the mission is the degradation indicator.
 5. **Trend and detection limit.** The trend of κ is estimated with a bootstrap over calendar months, because errors in nearby windows are correlated. This sets the smallest degradation rate the data could detect.
 
-The key point is that orbital decay and the yearly change in the Sun distance both mimic degradation. For 1KUNS-PF they produce an apparent trend of 4.9 %/yr. Once both are corrected, the trend is 0.2 %/yr (95 % CI −1.4 to 2.3), which is compatible with no degradation. The minimum detectable rate is about 2.7 %/yr at 80 % power.
+The key point is that orbital decay and the yearly change in the Sun distance both mimic degradation. For 1KUNS-PF they produce an apparent trend of 4.9 %/yr. Once both are corrected, the trend is 0.2 %/yr (95 % CI −1.5 to 2.3), which is compatible with no degradation. The minimum detectable rate is about 2.8 %/yr at 80 % power.
 
 ## The simulator
 
@@ -83,7 +83,7 @@ Este repositorio contiene el código del artículo *Thermal digital twin of a Cu
 4. **Qué puede determinar la telemetría.** Solo con temperaturas no se pueden separar la absortancia α y la emisividad ε. La magnitud mejor determinada es el cociente κ = (α − η)/ε, donde η es la fracción de la luz solar que las células convierten en electricidad. Este cociente aumenta cuando las superficies se degradan, así que su tendencia a lo largo de la misión es el indicador de degradación.
 5. **Tendencia y límite de detección.** La tendencia de κ se estima con un remuestreo (bootstrap) por meses naturales, porque los errores de ventanas próximas están correlacionados. Eso fija la menor tasa de degradación que los datos podrían detectar.
 
-La clave es que el descenso de la órbita y la variación anual de la distancia al Sol imitan una degradación. En 1KUNS-PF producen juntos una tendencia aparente del 4,9 %/año. Al corregir ambos efectos, la tendencia queda en 0,2 %/año (IC95 de −1,4 a 2,3), compatible con que no haya degradación. La tasa mínima detectable es de unos 2,7 %/año con una potencia del 80 %.
+La clave es que el descenso de la órbita y la variación anual de la distancia al Sol imitan una degradación. En 1KUNS-PF producen juntos una tendencia aparente del 4,9 %/año. Al corregir ambos efectos, la tendencia queda en 0,2 %/año (IC95 de −1,5 a 2,3), compatible con que no haya degradación. La tasa mínima detectable es de unos 2,8 %/año con una potencia del 80 %.
 
 ## El simulador
 
