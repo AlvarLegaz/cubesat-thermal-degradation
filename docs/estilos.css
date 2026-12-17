@@ -1,0 +1,70 @@
+/* Degradación térmica de satélites: complementos a /static/plataforma.css (mismas variables de color). */
+.gemelo .cabecera-pagina .lema { max-width:78ch; }
+.gemelo h2.sec { margin-top:0; }
+.panel-entrada { background:var(--panel); border:1px solid var(--linea); border-radius:6px; padding:22px 24px; margin:24px 0 8px; }
+.panel-entrada .nota { margin:12px 0 0; }
+.privacidad { border-left:3px solid var(--marca); padding-left:10px; }
+
+/* botón que envuelve el selector de fichero */
+label.archivo { display:inline-flex; align-items:center; gap:0; color:var(--marca-claro); font-size:1rem; position:relative; }
+label.archivo input { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer; }
+label.archivo:focus-within { outline:2px solid var(--marca-claro); outline-offset:2px; }
+
+.opciones { margin-top:16px; } .opciones summary { cursor:pointer; color:var(--suave); }
+.rejilla-opciones, .rejilla-mapeo { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px 18px; margin:12px 0; }
+.gemelo input[type=number] { font:inherit; padding:9px 12px; border:1px solid var(--linea); border-radius:4px; background:var(--panel-2); color:var(--tinta); }
+.gemelo select { width:100%; background:var(--panel-2); }
+.mapeo { margin-top:20px; border-top:1px solid var(--linea); padding-top:16px; } .mapeo h3 { margin-top:0; }
+
+.progreso { margin-top:18px; }
+.barra-progreso { height:8px; background:var(--panel-2); border-radius:4px; overflow:hidden; border:1px solid var(--linea); }
+.barra-progreso > div { height:100%; width:0; background:var(--marca); transition:width .2s; }
+.estado-texto { margin:8px 0; color:var(--tinta); font-variant-numeric:tabular-nums; flex:1; }
+.gemelo .aviso.error { margin-top:14px; }
+
+.resultados { padding-top:36px; }
+.interpretacion { font-size:1.05rem; max-width:78ch; color:#d8dee1; border-left:3px solid var(--marca); padding:4px 0 4px 14px; }
+.resultados .cifras { margin-bottom:24px; max-width:none; } .resultados .cifras li { display:flex; align-items:baseline; gap:4px; }
+.grafica { margin:0 0 28px; background:var(--panel); border:1px solid var(--linea); border-radius:6px; padding:14px 12px 8px; }
+.grafica figcaption { color:var(--suave); font-size:.9rem; margin:0 0 8px 4px; }
+.grafica canvas { display:block; width:100%; height:340px; }
+.tabla-resumen { font-variant-numeric:tabular-nums; margin-bottom:8px; }
+.tabla-resumen caption { text-align:left; color:var(--suave); font-size:.9rem; padding-bottom:6px; }
+.tabla-resumen .num { text-align:right; white-space:nowrap; }
+.tabla-resumen tbody th { text-transform:none; letter-spacing:0; font-size:.92rem; color:var(--tinta); }
+
+.como { padding-top:24px; } .como ol { padding-left:1.3rem; } .como li { margin:8px 0; }
+
+@media (max-width:520px) {
+  .panel-entrada { padding:16px; }
+  .grafica { padding:10px 6px 4px; } .grafica canvas { height:280px; }
+  header.barra nav { gap:4px 14px; }
+}
+
+/* modelo 3D del satélite */
+.satelite3d { padding-top:32px; }
+.controles3d { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin:6px 0 10px; }
+.controles3d .desliza { display:flex; align-items:center; gap:10px; color:var(--suave); }
+.controles3d .casilla { display:inline-flex; align-items:center; gap:6px; color:var(--suave); cursor:pointer; } .controles3d .casilla input { width:auto; margin:0; }
+.controles3d .acciones { display:flex; gap:6px; flex-wrap:wrap; margin:0; }
+.visor3d { position:relative; background:radial-gradient(ellipse at 50% 40%, #1f2a30, var(--panel) 70%); border:1px solid var(--linea); border-radius:6px; overflow:hidden; }
+.visor3d canvas { display:block; width:100%; height:460px; touch-action:none; cursor:grab; }
+.visor3d canvas:active { cursor:grabbing; }
+.menu3d { position:absolute; width:min(340px, calc(100% - 8px)); max-height:calc(100% - 8px); overflow:auto; background:var(--panel-2); border:1px solid var(--linea); border-radius:6px; padding:12px 14px; box-shadow:0 8px 24px rgba(0,0,0,.45); z-index:5; }
+.menu3d h3 { margin:0 0 6px; font-size:1rem; }
+.menu3d dl { margin:10px 0; font-size:.86rem; display:grid; grid-template-columns:auto 1fr; gap:4px 10px; }
+.menu3d dt { color:var(--suave); } .menu3d dd { margin:0; color:var(--tinta); }
+.menu3d .acciones { display:flex; flex-wrap:wrap; gap:6px; margin:0; }
+.fuente3d { display:inline-block; font-size:.75rem; padding:1px 8px; border-radius:10px; border:1px solid var(--linea); color:var(--suave); }
+.fuente3d.pub { border-color:var(--marca); color:var(--marca-claro); } .fuente3d.sup { border-color:var(--aviso); color:var(--aviso); } .fuente3d.mix { border-color:#7fb3ff; color:#7fb3ff; }
+.lista3d { margin:6px 0 0; } .lista3d summary { cursor:pointer; color:var(--suave); }
+.lista3d ul { columns:2 220px; padding-left:1.1rem; margin:8px 0; } .lista3d li { margin:2px 0; }
+button.enlace { background:none; border:0; padding:0; font-weight:400; color:var(--marca-claro); cursor:pointer; text-align:left; }
+button.enlace:hover { text-decoration:underline; }
+@media (max-width:520px) { .visor3d canvas { height:360px; } .menu3d dl { grid-template-columns:1fr; } }
+
+/* pestañas del simulador CubeSat: degradación térmica | actitud y volantes */
+.pestanas-cubesat { display:flex; gap:4px; border-bottom:1px solid var(--linea); margin:6px 0 18px; }
+.pestanas-cubesat a { padding:8px 14px; color:var(--suave); text-decoration:none; border-bottom:3px solid transparent; font-weight:600; }
+.pestanas-cubesat a:hover { color:var(--tinta); }
+.pestanas-cubesat a[aria-current="page"] { color:var(--tinta); border-bottom-color:var(--marca); }

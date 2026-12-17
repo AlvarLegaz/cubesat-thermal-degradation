@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Degradación térmica de satélites</title>
+<meta name="description" content="Mide con la telemetría de un CubeSat cómo se degradan sus superficies en órbita. Todo el cálculo se hace en el navegador.">
+<meta name="theme-color" content="#121619">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="estilos.css">
+<script type="module" src="interfaz.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
+<header class="barra">
+  <nav aria-label="Principal" data-t-aria="principal">
+    <a class="idioma" id="cambio-idioma" href="?lang=en" hreflang="en" lang="en">English</a>
+  </nav>
+</header>
+
+<main id="contenido" class="ancho gemelo">
+  <div class="cabecera-pagina">
+    <h1 data-t="titulo">Degradación térmica de satélites</h1>
+    <p class="lema" data-t="intro">En órbita, la radiación ultravioleta, el oxígeno atómico y la contaminación oscurecen poco a poco las superficies de un satélite: absorben más luz solar y la convierten en calor. Esta herramienta estima, solo con la telemetría habitual de un CubeSat (sensores solares y temperaturas), el cociente <strong>(α−η)/ε</strong> entre la luz que se convierte en calor y la capacidad de emitirlo, y su tendencia con el tiempo. Lo hace corrigiendo el descenso de la órbita, que acerca el satélite a la Tierra, y la variación anual de la distancia al Sol: si no se tienen en cuenta, se confunden con una degradación.</p>
+  </div>
+
+  <section class="panel-entrada" aria-labelledby="t-datos">
+    <h2 id="t-datos" class="sec" data-t="datosTitulo">Datos</h2>
+    <div class="acciones">
+      <button type="button" id="boton-demo" data-t="botonDemo">Cargar demostración (1KUNS-PF)</button>
+      <label class="boton sec archivo" for="archivo"><span data-t="botonArchivo">Usar mis datos (CSV)</span>
+        <input type="file" id="archivo" accept=".csv,text/csv,text/plain"></label>
+    </div>
+    <p class="nota" data-t="atribucion">Datos: 1KUNS-PF, A. Rodionov, Zenodo, <a href="https://doi.org/10.5281/zenodo.4394104" rel="noopener">doi:10.5281/zenodo.4394104</a>, CC BY 4.0</p>
+    <p class="nota privacidad" data-t="privacidad">Todo el cálculo se hace en tu navegador: tus datos no se envían a ningún servidor.</p>
+
+    <details class="opciones" id="opciones">
+      <summary data-t="opcionesTitulo">Opciones</summary>
+      <div class="rejilla-opciones">
+        <label><span data-t="umbral">Umbral de eclipse (cuentas del sensor solar)</span>
+          <input type="number" id="umbral" value="122" min="1" step="1" inputmode="numeric"></label>
+        <label><span data-t="orbitas">Longitud de la ventana (órbitas)</span>
+          <input type="number" id="orbitas" value="3" min="1" max="10" step="1" inputmode="numeric"></label>
+      </div>
+    </details>
+
+    <form id="mapeo" class="mapeo" hidden>
+      <h3 data-t="mapeoTitulo">Columnas de tu fichero</h3>
+      <p class="nota" data-t="mapeoNota">Hemos rellenado cada campo con la columna de nombre parecido. Revísalo y pulsa «Analizar».</p>
+      <p class="nota" id="mapeo-fichero"></p>
+      <div class="rejilla-mapeo" id="mapeo-campos"></div>
+      <div class="acciones"><button type="submit" data-t="analizar">Analizar</button></div>
+    </form>
+
+    <div class="progreso" id="progreso" hidden>
+      <div class="barra-progreso"><div id="barra-progreso"></div></div>
+      <div class="acciones">
+        <p id="estado" class="estado-texto" role="status" aria-live="polite"></p>
+        <button type="button" class="peligro mini" id="cancelar" data-t="cancelar">Cancelar</button>
+      </div>
+    </div>
+    <p id="error" class="aviso error" role="alert" hidden></p>
+  </section>
+
+  <section id="resultados" class="resultados" aria-labelledby="t-resultados" hidden>
+    <h2 id="t-resultados" class="sec" data-t="resultadosTitulo">Resultados</h2>
+    <p class="interpretacion" id="interpretacion"></p>
+    <ul class="cifras">
+      <li><strong id="minima"></strong><span data-t="minimaTexto">degradación mínima detectable (modo completo, potencia 80 %)</span></li>
+      <li><strong id="n-ventanas"></strong><span data-t="ventanasTexto">ventanas ajustadas</span></li>
+      <li><strong id="n-eclipses"></strong><span data-t="eclipsesTexto">eclipses detectados</span></li>
+    </ul>
+
+    <figure class="grafica">
+      <figcaption data-t="graficaCociente">Cociente (α−η)/ε por ventana y tendencia, con los tres modelos de entorno</figcaption>
+      <canvas id="grafica-cociente" role="img" aria-label="Cociente por ventana frente a la fecha"></canvas>
+    </figure>
+    <figure class="grafica">
+      <figcaption data-t="graficaEntorno">Entorno deducido de los eclipses: altitud y |β|</figcaption>
+      <canvas id="grafica-entorno" role="img" aria-label="Altitud y ángulo beta frente a la fecha"></canvas>
+    </figure>
+
+    <div class="tabla-scroll">
+      <table class="tabla-resumen">
+        <caption data-t="tablaTitulo">Resumen por modelo de entorno</caption>
+        <thead><tr>
+          <th scope="col" data-t="colModo">Entorno</th><th scope="col" class="num" data-t="colVentanas">Ventanas</th>
+          <th scope="col" class="num" data-t="colRmse">RMSE caras (°C)</th><th scope="col" class="num" data-t="colCociente">Cociente (mediana)</th>
+          <th scope="col" class="num" data-t="colTendencia">Tendencia %/año [IC95]</th>
+        </tr></thead>
+        <tbody id="tabla-resumen"></tbody>
+      </table>
+    </div>
+    <p class="nota" data-t="modosNota"><strong>fijo</strong>: factor de vista de la Tierra constante (0,33), como un modelo sin órbita. <strong>altitud</strong>: factor de vista según la altitud deducida e irradiancia según la distancia al Sol. <strong>completo</strong>: además, albedo según la fase orbital y el ángulo β.</p>
+    <div class="acciones"><button type="button" class="sec" id="descargar" data-t="descargar">Descargar resultados (CSV)</button></div>
+  </section>
+
+  <section class="satelite3d" id="satelite3d" aria-label="1KUNS-PF 3D"></section>
+
+  <section class="prosa como" aria-labelledby="t-como">
+    <h2 id="t-como" data-t="comoTitulo">Cómo funciona</h2>
+    <ol data-t="comoPasos">
+      <li><strong>Eclipses.</strong> Cuando ningún sensor solar supera el umbral, el satélite está en la sombra de la Tierra. El tiempo entre eclipses da el periodo orbital y, con la 3.ª ley de Kepler, la <strong>altitud</strong>; la duración del eclipse da el ángulo <strong>|β|</strong> entre la órbita y el Sol; el centro del eclipse, la <strong>fase orbital</strong>.</li>
+      <li><strong>Cargas del entorno.</strong> Con la altitud se calcula cuánto «ve» cada cara a la Tierra (IR terrestre y albedo); con la fase y β, cuánto albedo hay en cada instante. Los sensores solares dan la dirección del Sol sin suponer actitud.</li>
+      <li><strong>Red térmica.</strong> Un modelo de 8 nodos (6 caras, estructura y electrónica, más el retraso del termistor) se ajusta por mínimos cuadrados a las temperaturas de cada ventana de 3 órbitas.</li>
+      <li><strong>Tendencia.</strong> El cociente (α−η)/ε de cada ventana se compara en el tiempo: pendiente de su logaritmo (%/año) con un intervalo de confianza por remuestreo de meses enteros, porque los errores de ventanas próximas están correlacionados.</li>
+    </ol>
+    <h3 data-t="formatoTitulo">Formato del CSV</h3>
+    <p data-t="formatoTexto">Una fila por muestra, con cabecera. Columnas: <code>timestamp</code> (segundos Unix), <code>sol0</code>…<code>sol5</code> (cuentas de los sensores solares; los pares (0,2), (1,3) y (4,5) son caras opuestas +X/−X, +Y/−Y, +Z/−Z), <code>T0</code>…<code>T4</code> (temperatura de las caras 0 a 4, °C; la cara 5 puede faltar) y <code>Tint</code> (temperatura interior u ordenador de a bordo, °C). Si tus columnas se llaman de otra forma, podrás asignarlas. Se supone un satélite parecido a un CubeSat 1U: un cubo con un sensor solar y un sensor de temperatura por cara, muestreado cada pocos minutos o menos.</p>
+    <h3 data-t="limitesTitulo">Limitaciones</h3>
+    <ul data-t="limites">
+      <li>El método se ha validado con un solo satélite (1KUNS-PF).</li>
+      <li>Se usa un albedo terrestre medio (0,30) con un modelo lambertiano: el valor absoluto del cociente depende del modelo de albedo (en torno a un 16 %) y su tendencia puede desplazarse en torno a 1 %/año.</li>
+      <li>El cociente sube si aumenta la absortancia α o si baja la eficiencia de las células η: con solo temperaturas no se pueden distinguir.</li>
+      <li>Huecos de más de 150 s cortan la serie; las ventanas con menos de 200 muestras se descartan.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

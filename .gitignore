@@ -1,0 +1,5 @@
+_work/
+_data_audit/
+__pycache__/
+*.pyc
+code/figuras/
