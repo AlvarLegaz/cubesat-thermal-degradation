@@ -55,7 +55,14 @@ function opciones() {
   return { umbral: umbral > 0 ? umbral : 122, orbitas: orbitas >= 1 ? orbitas : 3 };
 }
 
-const siguienteFotograma = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+// Deja pintar el progreso antes de un cálculo largo. requestAnimationFrame no llega si la pestaña está oculta,
+// así que un temporizador lo sustituye para que el cálculo no se quede parado.
+const siguienteFotograma = () => new Promise((r) => {
+  let hecho = false;
+  const seguir = () => { if (!hecho) { hecho = true; setTimeout(r, 0); } };
+  requestAnimationFrame(seguir);
+  setTimeout(seguir, 100);
+});
 
 /* ---------- cálculo ---------- */
 
