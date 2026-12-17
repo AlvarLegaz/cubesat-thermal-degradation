@@ -4,6 +4,14 @@
 .panel-entrada { background:var(--panel); border:1px solid var(--linea); border-radius:6px; padding:22px 24px; margin:24px 0 8px; }
 .panel-entrada .nota { margin:12px 0 0; }
 .privacidad { border-left:3px solid var(--marca); padding-left:10px; }
+.aportes { max-width:78ch; padding-left:1.2rem; margin:10px 0 0; } .aportes li { margin:6px 0; }
+.pasos { padding-left:1.3rem; margin:0 0 14px; color:var(--tinta); } .pasos li { margin:4px 0; }
+.formato { margin-top:14px; border:1px solid var(--linea); border-radius:6px; padding:10px 14px; background:var(--panel-2); }
+.formato summary { cursor:pointer; font-weight:600; color:var(--marca-claro); }
+.formato p { max-width:78ch; } .tabla-formato { margin:6px 0; font-size:.92rem; } .tabla-formato td { vertical-align:top; }
+.veredicto { font-size:1.2rem; font-weight:700; margin:0 0 12px; padding:10px 14px; border-radius:6px; }
+.veredicto.neutro { background:rgba(46,160,67,.12); border:1px solid var(--marca); }
+.veredicto.alerta { background:rgba(210,153,34,.14); border:1px solid var(--aviso); }
 
 /* botón que envuelve el selector de fichero */
 label.archivo { display:inline-flex; align-items:center; gap:0; color:var(--marca-claro); font-size:1rem; position:relative; }

@@ -21,17 +21,43 @@
 <main id="contenido" class="ancho gemelo">
   <div class="cabecera-pagina">
     <h1 data-t="titulo">Degradación térmica de satélites</h1>
-    <p class="lema" data-t="intro">En órbita, la radiación ultravioleta, el oxígeno atómico y la contaminación oscurecen poco a poco las superficies de un satélite: absorben más luz solar y la convierten en calor. Esta herramienta estima, solo con la telemetría habitual de un CubeSat (sensores solares y temperaturas), el cociente <strong>(α−η)/ε</strong> entre la luz que se convierte en calor y la capacidad de emitirlo, y su tendencia con el tiempo. Lo hace corrigiendo el descenso de la órbita, que acerca el satélite a la Tierra, y la variación anual de la distancia al Sol: si no se tienen en cuenta, se confunden con una degradación.</p>
+    <p class="lema" data-t="intro">En órbita, la radiación ultravioleta, el oxígeno atómico y la contaminación oscurecen poco a poco las superficies de un satélite: absorben más luz solar y la convierten en calor. Esta herramienta sigue esa degradación <strong>solo con la telemetría habitual</strong> de un CubeSat: sensores solares y temperaturas de las caras.</p>
+    <ul class="aportes" data-t="aportes">
+      <li><strong>Indicador de degradación.</strong> Ajusta un modelo térmico y calcula, en cada tramo de 3 órbitas, el cociente <strong>(α−η)/ε</strong> entre la luz que se convierte en calor y la capacidad de emitirlo, y su tendencia.</li>
+      <li><strong>Órbita sin datos externos.</strong> Deduce la altitud y el ángulo β a partir de los eclipses.</li>
+      <li><strong>Corrige la falsa degradación.</strong> El descenso de la órbita y la distancia al Sol imitan una degradación; la herramienta los separa.</li>
+      <li><strong>Te dice qué puedes detectar.</strong> Calcula la degradación mínima que tus datos permiten ver.</li>
+    </ul>
   </div>
 
   <section class="panel-entrada" aria-labelledby="t-datos">
     <h2 id="t-datos" class="sec" data-t="datosTitulo">Datos</h2>
+    <ol class="pasos" data-t="pasos">
+      <li>Pulsa <strong>Cargar demostración</strong> para ver un ejemplo real, o <strong>Usar mis datos</strong> con un CSV en el formato de abajo.</li>
+      <li>Si usas tus datos, revisa qué columna es cada sensor y pulsa <strong>Analizar</strong>.</li>
+      <li>Lee el veredicto y descarga los resultados.</li>
+    </ol>
     <div class="acciones">
       <button type="button" id="boton-demo" data-t="botonDemo">Cargar demostración (1KUNS-PF)</button>
       <label class="boton sec archivo" for="archivo"><span data-t="botonArchivo">Usar mis datos (CSV)</span>
         <input type="file" id="archivo" accept=".csv,text/csv,text/plain"></label>
     </div>
-    <p class="nota" data-t="atribucion">Datos: 1KUNS-PF, A. Rodionov, Zenodo, <a href="https://doi.org/10.5281/zenodo.4394104" rel="noopener">doi:10.5281/zenodo.4394104</a>, CC BY 4.0</p>
+    <p class="nota" data-t="atribucion">Datos: 1KUNS-PF, A. Rodionov, Zenodo, <a href="https://doi.org/10.5281/zenodo.4394104" rel="noopener">doi:10.5281/zenodo.4394104</a>, CC BY 4.0. Código abierto: <a href="https://github.com/AlvarLegaz/cubesat-thermal-degradation" rel="noopener">GitHub</a>.</p>
+    <details class="formato" id="formato">
+      <summary data-t="formatoTitulo">Formato de los datos</summary>
+      <p data-t="formatoTexto">Un fichero CSV (separado por comas) con una fila de cabecera y una fila por muestra, ordenadas en el tiempo. Mejor una muestra cada minuto o menos; los huecos de más de 150 s cortan la serie. Hacen falta al menos 3 órbitas seguidas (unas 5 horas) y, para ver una tendencia, varios meses. Los nombres de las columnas pueden ser otros: al cargar el fichero podrás decir cuál es cada una.</p>
+      <div class="tabla-scroll"><table class="tabla-formato">
+        <thead><tr><th scope="col" data-t="fmtColumna">Columna</th><th scope="col" data-t="fmtQue">Qué es</th><th scope="col" data-t="fmtUnidad">Unidad</th></tr></thead>
+        <tbody data-t="fmtFilas">
+          <tr><td><code>timestamp</code></td><td>Instante de la muestra</td><td>segundos Unix (UTC)</td></tr>
+          <tr><td><code>sol0</code> … <code>sol5</code></td><td>Sensor solar de cada cara. Los pares (0,2), (1,3) y (4,5) son caras opuestas: +X/−X, +Y/−Y, +Z/−Z</td><td>cuentas o cualquier unidad proporcional a la luz</td></tr>
+          <tr><td><code>T0</code> … <code>T4</code></td><td>Temperatura de las caras 0 a 4 (la cara 5 puede faltar)</td><td>°C</td></tr>
+          <tr><td><code>Tint</code></td><td>Temperatura interior u ordenador de a bordo</td><td>°C</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota" data-t="formatoSupuesto">Se supone un satélite parecido a un CubeSat 1U: un cubo con un sensor solar y un sensor de temperatura por cara. Si en tus datos no se detectan eclipses, ajusta el umbral en «Opciones».</p>
+      <p data-t="descargarEjemplo"><a class="boton sec mini" href="ejemplo_formato.csv" download>Descargar un ejemplo del formato</a> <span class="nota">(30 filas: sirve para ver el formato, es demasiado corto para analizarlo)</span></p>
+    </details>
     <p class="nota privacidad" data-t="privacidad">Todo el cálculo se hace en tu navegador: tus datos no se envían a ningún servidor.</p>
 
     <details class="opciones" id="opciones">
@@ -64,8 +90,11 @@
 
   <section id="resultados" class="resultados" aria-labelledby="t-resultados" hidden>
     <h2 id="t-resultados" class="sec" data-t="resultadosTitulo">Resultados</h2>
+    <p class="veredicto" id="veredicto"></p>
     <p class="interpretacion" id="interpretacion"></p>
+    <p class="nota" id="nota-demo" data-t="notaDemo" hidden>La demostración usa la telemetría de 1KUNS-PF reducida a una muestra por minuto para que cargue rápido; con todos los datos, el artículo obtiene +0,2 %/año y una degradación mínima detectable de 2,7 %/año.</p>
     <ul class="cifras">
+      <li><strong id="falsa"></strong><span data-t="falsaTexto">falsa degradación corregida (fijo → completo)</span></li>
       <li><strong id="minima"></strong><span data-t="minimaTexto">degradación mínima detectable (modo completo, potencia 80 %)</span></li>
       <li><strong id="n-ventanas"></strong><span data-t="ventanasTexto">ventanas ajustadas</span></li>
       <li><strong id="n-eclipses"></strong><span data-t="eclipsesTexto">eclipses detectados</span></li>
@@ -104,9 +133,8 @@
       <li><strong>Cargas del entorno.</strong> Con la altitud se calcula cuánto «ve» cada cara a la Tierra (IR terrestre y albedo); con la fase y β, cuánto albedo hay en cada instante. Los sensores solares dan la dirección del Sol sin suponer actitud.</li>
       <li><strong>Red térmica.</strong> Un modelo de 8 nodos (6 caras, estructura y electrónica, más el retraso del termistor) se ajusta por mínimos cuadrados a las temperaturas de cada ventana de 3 órbitas.</li>
       <li><strong>Tendencia.</strong> El cociente (α−η)/ε de cada ventana se compara en el tiempo: pendiente de su logaritmo (%/año) con un intervalo de confianza por remuestreo de meses enteros, porque los errores de ventanas próximas están correlacionados.</li>
+      <li><strong>Límite de detección.</strong> La dispersión de la tendencia fija la menor degradación que los datos permiten ver con una probabilidad del 80 %. Una tendencia menor que ese valor no se puede distinguir de cero.</li>
     </ol>
-    <h3 data-t="formatoTitulo">Formato del CSV</h3>
-    <p data-t="formatoTexto">Una fila por muestra, con cabecera. Columnas: <code>timestamp</code> (segundos Unix), <code>sol0</code>…<code>sol5</code> (cuentas de los sensores solares; los pares (0,2), (1,3) y (4,5) son caras opuestas +X/−X, +Y/−Y, +Z/−Z), <code>T0</code>…<code>T4</code> (temperatura de las caras 0 a 4, °C; la cara 5 puede faltar) y <code>Tint</code> (temperatura interior u ordenador de a bordo, °C). Si tus columnas se llaman de otra forma, podrás asignarlas. Se supone un satélite parecido a un CubeSat 1U: un cubo con un sensor solar y un sensor de temperatura por cara, muestreado cada pocos minutos o menos.</p>
     <h3 data-t="limitesTitulo">Limitaciones</h3>
     <ul data-t="limites">
       <li>El método se ha validado con un solo satélite (1KUNS-PF).</li>

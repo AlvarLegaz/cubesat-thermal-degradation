@@ -79,6 +79,13 @@ export function mostrarResultados(res) {
   $('n-ventanas').textContent = String(res.filas.length / MODOS.length);
   $('n-eclipses').textContent = String(res.ev.length);
   $('interpretacion').textContent = interpretar(res.resumen, res.minima);
+  const fijo = res.resumen.find((r) => r.modo === 'fijo'), comp = res.resumen.find((r) => r.modo === 'completo');
+  $('falsa').textContent = t('falsaValor', { f: conSigno(fijo.tendencia), c: conSigno(comp.tendencia) });
+  const [a, b] = comp.ic;
+  const ver = a > 0 ? 'veredictoSube' : b < 0 ? 'veredictoBaja' : 'veredictoNo';
+  $('veredicto').textContent = t(ver);
+  $('veredicto').className = 'veredicto ' + (ver === 'veredictoNo' ? 'neutro' : 'alerta');
+  $('nota-demo').hidden = !res.esDemo;
   $('grafica-cociente').setAttribute('aria-label', t('ariaCociente'));
   $('grafica-entorno').setAttribute('aria-label', t('ariaEntorno'));
   redibujar();

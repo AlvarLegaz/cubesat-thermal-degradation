@@ -23,7 +23,7 @@ The key point is that orbital decay and the yearly change in the Sun distance bo
 `docs/` contains a version of the model that runs entirely in the web browser. No data are sent to any server. It reproduces steps 1–5 for any satellite telemetry file:
 
 - **Load demo (1KUNS-PF)** analyses one-minute telemetry of 1KUNS-PF built from the public data set.
-- **Use my data (CSV)** analyses your own file. It needs one row per sample with a time column in Unix seconds, six sun-sensor columns, five face temperatures in °C and one internal temperature. The page lets you assign your column names.
+- **Use my data (CSV)** analyses your own file. It needs one row per sample with a time column in Unix seconds, six sun-sensor columns, five face temperatures in °C and one internal temperature. The page lets you assign your column names, and its *Data format* section describes every column and offers a short example file (`docs/ejemplo_formato.csv`).
 
 The results show the trend of κ with three environment models: *fixed* (no orbit), *altitude* (view factor and Sun distance) and *full* (also albedo from orbital phase and β). They also give the minimum detectable degradation and a CSV with the fit of every window. A 3D model of 1KUNS-PF is included.
 
@@ -90,7 +90,7 @@ La clave es que el descenso de la órbita y la variación anual de la distancia 
 `docs/` contiene una versión del modelo que funciona por completo en el navegador: no se envía ningún dato a ningún servidor. Repite los pasos 1–5 con la telemetría de cualquier satélite:
 
 - **Cargar demostración (1KUNS-PF)** analiza la telemetría de 1KUNS-PF con una muestra por minuto, preparada a partir de los datos públicos.
-- **Usar mis datos (CSV)** analiza tu propio fichero. Necesita una fila por muestra con una columna de tiempo en segundos Unix, seis columnas de sensores solares, cinco temperaturas de cara en °C y una temperatura interior. La página te deja asignar los nombres de tus columnas.
+- **Usar mis datos (CSV)** analiza tu propio fichero. Necesita una fila por muestra con una columna de tiempo en segundos Unix, seis columnas de sensores solares, cinco temperaturas de cara en °C y una temperatura interior. La página te deja asignar los nombres de tus columnas, y su apartado *Formato de los datos* describe cada columna y ofrece un fichero de ejemplo corto (`docs/ejemplo_formato.csv`).
 
 Los resultados muestran la tendencia de κ con tres modelos de entorno: *fijo* (sin órbita), *altitud* (factor de vista y distancia al Sol) y *completo* (además, albedo según la fase orbital y β). También dan la degradación mínima detectable y un CSV con el ajuste de cada ventana. Incluye un modelo 3D de 1KUNS-PF.
 

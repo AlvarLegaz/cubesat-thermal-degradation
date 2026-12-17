@@ -97,9 +97,10 @@ async function ejecutar(peticion) {
     const { filas, segundos } = await ajustar(p, op);
     mostrarProgreso(t('calculandoTendencia'), 1);
     await siguienteFotograma();
-    mostrarResultados({ ...p, filas, ...concluir(filas) });
+    mostrarResultados({ ...p, filas, ...concluir(filas), esDemo: Boolean(peticion.url) });
     const extra = col.descartadas ? ' ' + t('descartadas', { n: col.descartadas }) : '';
     mostrarProgreso(t('listo', { n: p.ventanas.length, s: numero(segundos, 1) }) + extra, 1);
+    $('resultados').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     if (err instanceof Cancelado) mostrarProgreso(t('cancelado'), 0);
     else mostrarError(t('errorGeneral', { m: err.message }));
