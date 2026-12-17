@@ -1,10 +1,10 @@
-# Measuring CubeSat surface degradation from routine telemetry
+# Thermal digital twin of a CubeSat: monitoring surface degradation from flight telemetry
 
 *[Versión en español más abajo](#español)*
 
 In orbit, ultraviolet radiation, atomic oxygen and contamination slowly darken the surfaces of a satellite. They absorb more sunlight and turn more of it into heat, and in solar panels a growing fraction of the light becomes heat instead of electricity. Measuring this degradation usually requires dedicated flight experiments.
 
-This repository contains the code of the paper *Measuring the thermo-optical degradation of a CubeSat from routine telemetry: correction of seasonal and orbital effects and detection limit*. The paper shows that the ordinary housekeeping data of a small satellite, its sun sensors and face temperatures, are enough to track this degradation, and it quantifies how much degradation can be detected. The method is applied to fifteen months of public telemetry from the 1U CubeSat 1KUNS-PF.
+This repository contains the code of the paper *Thermal digital twin of a CubeSat from flight telemetry: degradation monitoring, orbital effects and detection limit*. The paper shows that the ordinary housekeeping data of a small satellite, its sun sensors and face temperatures, are enough to track this degradation, and it quantifies how much degradation can be detected. The method is applied to fifteen months of public telemetry from the 1U CubeSat 1KUNS-PF.
 
 **Try the simulator online:** https://alvarlegaz.github.io/cubesat-thermal-degradation/
 
@@ -67,11 +67,11 @@ Telemetry: 1KUNS-PF, A. Rodionov, Zenodo, CC BY 4.0. The demo file in `docs/` is
 
 ## Español
 
-# Medir la degradación de las superficies de un CubeSat con su telemetría habitual
+# Gemelo digital térmico de un CubeSat: seguimiento de la degradación de sus superficies con la telemetría de vuelo
 
 En órbita, la radiación ultravioleta, el oxígeno atómico y la contaminación oscurecen poco a poco las superficies de un satélite. Absorben más luz solar y la convierten en calor, y en los paneles solares una fracción creciente de la luz se convierte en calor en lugar de en electricidad. Medir esa degradación suele exigir experimentos dedicados en vuelo.
 
-Este repositorio contiene el código del artículo *Measuring the thermo-optical degradation of a CubeSat from routine telemetry: correction of seasonal and orbital effects and detection limit*. El artículo muestra que los datos de mantenimiento habituales de un satélite pequeño, sus sensores solares y las temperaturas de las caras, bastan para seguir esa degradación, y cuantifica cuánta se puede detectar. El método se aplica a quince meses de telemetría pública del CubeSat 1U 1KUNS-PF.
+Este repositorio contiene el código del artículo *Thermal digital twin of a CubeSat from flight telemetry: degradation monitoring, orbital effects and detection limit*. El artículo muestra que los datos de mantenimiento habituales de un satélite pequeño, sus sensores solares y las temperaturas de las caras, bastan para seguir esa degradación, y cuantifica cuánta se puede detectar. El método se aplica a quince meses de telemetría pública del CubeSat 1U 1KUNS-PF.
 
 **Prueba el simulador en línea:** https://alvarlegaz.github.io/cubesat-thermal-degradation/
 
